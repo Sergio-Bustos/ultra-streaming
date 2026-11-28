@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="body" cx="42%" cy="42%" r="68%">
+      <stop offset="0%" stop-color="#ff101b"/>
+      <stop offset="48%" stop-color="#f00012"/>
+      <stop offset="78%" stop-color="#980009"/>
+      <stop offset="100%" stop-color="#3b0004"/>
+    </radialGradient>
+    <linearGradient id="highlight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ff6670"/>
+      <stop offset="45%" stop-color="#ff2532"/>
+      <stop offset="100%" stop-color="#b8000d"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff1724" stop-opacity=".35"/>
+      <stop offset="100%" stop-color="#ff0010" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+  </defs>
+
+  <!-- Transparent background -->
+  <circle cx="256" cy="270" r="215" fill="url(#glow)" filter="url(#softGlow)"/>
+
+  <!-- Blood drop -->
+  <path
+    d="M256 18
+       C238 58 205 104 168 147
+       C122 200 76 255 76 321
+       C76 432 157 493 256 493
+       C355 493 436 432 436 321
+       C436 255 390 200 344 147
+       C307 104 274 58 256 18Z"
+    fill="url(#body)"
+    stroke="#6f0008"
+    stroke-width="4"
+    stroke-linejoin="round"/>
+
+  <!-- Main specular highlight -->
+  <path
+    d="M256 43
+       C245 75 223 111 195 145
+       C165 181 139 220 128 260
+       C119 294 125 324 140 341
+       C153 302 169 263 194 226
+       C222 184 251 140 256 43Z"
+    fill="url(#highlight)"
+    opacity=".9"/>
+
+  <!-- Secondary curved reflection -->
+  <path
+    d="M137 275
+       C128 315 136 354 161 382
+       C177 400 195 410 211 416
+       C185 383 170 350 170 317
+       C170 302 172 287 177 269
+       C163 275 149 278 137 275Z"
+    fill="#ff6870"
+    opacity=".28"/>
+
+  <!-- Lower red sheen -->
+  <ellipse cx="282" cy="410" rx="126" ry="43" fill="#ff1521" opacity=".18"/>
+</svg>
