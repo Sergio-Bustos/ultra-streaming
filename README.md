@@ -52,7 +52,7 @@ Cada plan es una **carta** con su imagen, duración y precio. Se puede **buscar 
 
 Muchas plataformas tienen varias duraciones (1, 3, 6 o 12 meses) con mejor precio a mayor plazo. Los planes largos de algunos servicios indican en su carta que se vinculan al correo del cliente.
 
-> Los precios y el catálogo están en el código (`script.js`) y pueden cambiar; la página siempre muestra los valores vigentes.
+> Los precios y el catálogo están en el código (`frontend/js/script.js`) y pueden cambiar; la página siempre muestra los valores vigentes.
 
 ---
 
@@ -98,7 +98,7 @@ python -m http.server 8000
 
 ## ✏️ Cómo actualizar el catálogo
 
-Todo el catálogo es una lista al inicio de `script.js`. Cada línea es un plan:
+Todo el catálogo es una lista al inicio de `frontend/js/script.js`. Cada línea es un plan:
 
 ```js
 ["video", "Netflix", "1 mes", 12000, "netflix.jpg"],
@@ -107,11 +107,12 @@ Todo el catálogo es una lista al inicio de `script.js`. Cada línea es un plan:
 
 | Quiero... | Dónde |
 |---|---|
-| Agregar, quitar o cambiar un plan o precio | La lista `P` en `script.js` |
-| Agregar una categoría | La lista `CATS` en `script.js` |
-| Cambiar el número de WhatsApp | La constante `TEL` en `script.js` y los enlaces `wa.me` de `index.html` |
-| Cambiar colores y diseño | `styles.css` |
-| Cambiar la imagen de un plan | Reemplaza el archivo conservando el nombre |
+| Agregar, quitar o cambiar un plan o precio | La lista `P` en `frontend/js/script.js` |
+| Agregar una categoría | La lista `CATS` en `frontend/js/script.js` |
+| Cambiar el número de WhatsApp | La constante `TEL` en `frontend/js/script.js` y los enlaces `wa.me` de `index.html` |
+| Cambiar colores y diseño | `frontend/css/styles.css` |
+| Cambiar la imagen de un plan | Reemplaza el archivo conservando el nombre en `resources/images/` |
+| Agregar un logo para Jelly, YouTube Premium o Plex | Guarda `jelly.png`, `youtubepremium.png` o `plex.png` en `resources/images/` |
 
 ---
 
@@ -119,12 +120,24 @@ Todo el catálogo es una lista al inicio de `script.js`. Cada línea es un plan:
 
 ```
 ultra-streaming/
-├── index.html         # Página completa
-├── styles.css         # Diseño
-├── script.js          # Catálogo, pedido, buscador, sello y sonido
-├── *.png · *.jpeg     # Imágenes de cada plataforma
-├── click.wav · whoosh.wav
-└── font_*.woff2       # Tipografías incluidas
+├── index.html
+├── frontend/
+│   ├── css/
+│   │   └── styles.css
+│   └── js/
+│       └── script.js
+└── resources/
+    ├── fonts/
+    │   ├── font_archivo.woff2
+    │   ├── font_b400.woff2
+    │   ├── font_b500.woff2
+    │   └── font_b600.woff2
+    ├── images/
+    │   ├── icono.svg
+    │   └── logos del catálogo (.png, .jpg, .jpeg, etc.)
+    └── sounds/
+        ├── click.wav
+        └── whoosh.wav
 ```
 
 ---

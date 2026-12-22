@@ -1,6 +1,6 @@
 document.documentElement.classList.add('js');
 (()=>{
-var TEL="573136194040";
+var TEL="573136194040",IMG="resources/images/";
 var $=(s,e)=>(e||document).querySelector(s),$$=(s,e)=>Array.prototype.slice.call((e||document).querySelectorAll(s));
 var guarda=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},lee=(k,d)=>{try{var a=localStorage.getItem(k);return a===null?d:a}catch(e){return d}};
 var seguro=f=>{try{f()}catch(e){window.console&&console.warn(e)}};
@@ -61,19 +61,19 @@ function aviso(t){seguro(()=>{var e=$("#aviso");e.textContent=t;e.classList.add(
 var nombreDe=p=>p.n+" ("+p.pl+")";
 
 /* Logos sin archivo asignado: se buscan solos por el nombre de la plataforma.
-   Basta subir jelly.png, youtubepremium.png o plex.png (también .jpg/.jpeg/.webp/.svg) junto al index y aparecen. */
+   Basta subir jelly.png, youtubepremium.png o plex.png (también .jpg/.jpeg/.webp/.svg) a resources/images. */
 var EXTS=["png","jpg","jpeg","webp","svg"],hallado={};
 var slug=n=>n.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"");
 function buscaLogo(p,caja){
   var sl=slug(p.n),i=0;
   if(hallado[sl]){pon(hallado[sl]);return}
   function pon(src){
-    var im=new Image();im.src=src;im.alt="Logo de "+p.n;im.width=150;im.height=150;im.loading="lazy";
+    var im=new Image();im.src=IMG+src;im.alt="Logo de "+p.n;im.width=150;im.height=150;im.loading="lazy";
     caja.classList.remove("mono");caja.removeAttribute("aria-hidden");caja.innerHTML="";caja.appendChild(im);
   }
   function prueba(){
     if(i>=EXTS.length){hallado[sl]=null;return}
-    var src=sl+"."+EXTS[i++],t=new Image();
+    var src=IMG+sl+"."+EXTS[i++],t=new Image();
     t.onload=()=>{hallado[sl]=src;pon(src)};t.onerror=prueba;t.src=src;
   }
   if(hallado[sl]===null)return;
@@ -86,7 +86,7 @@ function render(){
   var g=$("#grid");g.innerHTML="";
   P.forEach(p=>{
     var li=document.createElement("article");li.className="carta";li.dataset.c=p.c;li.dataset.t=(p.n+" "+p.pl).toLowerCase();
-    var logo=p.img?'<div class="carta-logo" style="'+(p.bg?'--logo-bg:'+p.bg+';':'')+(p.fit?'--fit:'+p.fit:'')+'"><img src="'+p.img+'" alt="Logo de '+p.n+'" width="150" height="150" loading="lazy"></div>':'<div class="carta-logo mono" aria-hidden="true">'+p.n.charAt(0)+'</div>';
+    var logo=p.img?'<div class="carta-logo" style="'+(p.bg?'--logo-bg:'+p.bg+';':'')+(p.fit?'--fit:'+p.fit:'')+'"><img src="'+IMG+p.img+'" alt="Logo de '+p.n+'" width="150" height="150" loading="lazy"></div>':'<div class="carta-logo mono" aria-hidden="true">'+p.n.charAt(0)+'</div>';
     li.innerHTML='<div class="carta-in">'+logo+'<h3></h3><p class="plan"></p>'+(p.nota?'<p class="nota"></p>':'')+'<span class="precio">'+cop(p.p)+'<small>COP</small></span><button class="add" type="button" data-id="'+p.id+'" aria-pressed="false"><svg class="mas" aria-hidden="true"><use href="#i-mas"/></svg><svg class="ok" aria-hidden="true"><use href="#i-ok"/></svg><span class="lbl">Agregar</span></button></div>';
     $("h3",li).textContent=p.n;$(".plan",li).textContent=p.pl;if(p.nota)$(".nota",li).textContent=p.nota;
     if(!p.img)buscaLogo(p,$(".carta-logo",li));
@@ -191,7 +191,7 @@ function suena(v){
 function clicEntrada(run){var c=ctx(),ok=false;var go=()=>{if(ok)return;ok=true;if(SON)toca();run()};
   if(SON&&c&&c.state!=="running"&&c.resume){try{var r=c.resume();r&&r.then?r.then(go,go):go();setTimeout(go,250)}catch(e){go()}}else go()}
 var WB=null;
-function cargaW(){var c=ctx();if(!c)return;try{fetch("whoosh.wav").then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>{var p=c.decodeAudioData(b,ok,no);p&&p.then&&p.then(ok,no)})).then(b=>{WB=b}).catch(()=>{})}catch(e){}}
+function cargaW(){var c=ctx();if(!c)return;try{fetch("resources/sounds/whoosh.wav").then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>{var p=c.decodeAudioData(b,ok,no);p&&p.then&&p.then(ok,no)})).then(b=>{WB=b}).catch(()=>{})}catch(e){}}
 function woosh(){if(!SON)return;var c=AC;if(!c||!WB)return;var go=()=>{try{var s=c.createBufferSource();s.buffer=WB;var g=c.createGain();g.gain.value=1;s.connect(g);g.connect(c.destination);s.start(0)}catch(e){}};if(c.state!=="running"&&c.resume){try{var r=c.resume();r&&r.then?r.then(go,go):go()}catch(e){go()}}else go()}
 carga();cargaW();
 ["pointerdown","touchstart","keydown"].forEach(t=>window.addEventListener(t,desbloquea,{passive:true}));
@@ -212,7 +212,7 @@ seguro(()=>{
   t.innerHTML=w.map((a,i)=>'<span class="pal" aria-hidden="true"><span style="--i:'+i+'"'+(i>=n-3?' class="rojo"':'')+'>'+a+'</span></span>').join(" ");
 });
 seguro(()=>{
-  ["netflix.jpg","disney.jpeg","hbomax.jpeg","primevideo.png","spotify.png","crunchyroll.png","paramount.png","canva.jpeg","xboxgamepass.jpeg"].forEach(s=>{var i=new Image();i.src=s;i.alt="";i.width=120;i.height=120;$("#vitral").appendChild(i)});
+  ["netflix.jpg","disney.jpeg","hbomax.jpeg","primevideo.png","spotify.png","crunchyroll.png","paramount.png","canva.jpeg","xboxgamepass.jpeg"].forEach(s=>{var i=new Image();i.src=IMG+s;i.alt="";i.width=120;i.height=120;$("#vitral").appendChild(i)});
   var nombres=["Netflix","Prime Video","Disney+","Spotify","Crunchyroll","HBO","Paramount","Xbox Game Pass","Canva","ChatGPT","Office","Duolingo Pro","Apple TV","Win Sports+"],h=nombres.map(n=>"<span>"+n+"</span>").join("");
   $("#cinta").innerHTML=h+h;
 });

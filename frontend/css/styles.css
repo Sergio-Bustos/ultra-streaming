@@ -1,7 +1,7 @@
-@font-face{font-family:"Archivo";src:url(font_archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
-@font-face{font-family:"Barlow";src:url(font_b400.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Barlow";src:url(font_b500.woff2) format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:"Barlow";src:url(font_b600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Archivo";src:url(../../resources/fonts/font_archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"Barlow";src:url(../../resources/fonts/font_b400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Barlow";src:url(../../resources/fonts/font_b500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Barlow";src:url(../../resources/fonts/font_b600.woff2) format("woff2");font-weight:600;font-display:swap}
 :root{
   --negro:#070405;--humo:#150b0d;--humo-2:#201013;--sangre:#a60f18;--rojo:#d4151f;--rojo-v:#ff3340;--vino:#3a0a0f;
   --hueso:#eadfd3;--gris:#a8979a;--linea:rgba(212,21,31,.35);
