@@ -39,11 +39,11 @@ let ped={};
 try{ped=JSON.parse(lee("us-pedido","{}"))||{};Object.keys(ped).forEach(k=>{if(!byId[k]||!(ped[k]>0))delete ped[k]})}catch(e){ped={}}
 const total=()=>Object.keys(ped).reduce((t,k)=>t+byId[k].p*ped[k],0);
 const unidades=()=>Object.values(ped).reduce((a,b)=>a+b,0);
-let SON=lee("us-son","1")!=="0",AC=null;const BUF={};
-function audio(){if(AC)return;const C=window.AudioContext||window.webkitAudioContext;if(!C)return;AC=new C();["click","whoosh"].forEach(n=>fetch("resources/sounds/"+n+".wav").then(r=>r.arrayBuffer()).then(b=>AC.decodeAudioData(b)).then(b=>BUF[n]=b).catch(()=>{}))}
-function suena(n="click",v=1){if(!SON)return;audio();if(!AC)return;AC.resume();if(!BUF[n])return;const s=AC.createBufferSource(),g=AC.createGain();s.buffer=BUF[n];g.gain.value=v;s.connect(g);g.connect(AC.destination);s.start()}
+let SON=lee("us-son","1")!=="0",AC=null;const BUF={},PEND=[];
+function audio(){if(AC)return;const C=window.AudioContext||window.webkitAudioContext;if(!C)return;AC=new C();["click","whoosh"].forEach(n=>fetch("resources/sounds/"+n+".wav").then(r=>r.arrayBuffer()).then(b=>AC.decodeAudioData(b)).then(b=>{BUF[n]=b;for(let i=PEND.length-1;i>=0;i--)if(PEND[i][0]===n){const v=PEND[i][1];PEND.splice(i,1);suena(n,v)}}).catch(()=>{for(let i=PEND.length-1;i>=0;i--)if(PEND[i][0]===n)PEND.splice(i,1)}))}
+function suena(n="click",v=1){if(!SON)return;audio();if(!AC)return;AC.resume();if(!BUF[n]){if(PEND.length<8)PEND.push([n,v]);return}const s=AC.createBufferSource(),g=AC.createGain();s.buffer=BUF[n];g.gain.value=v;s.connect(g);g.connect(AC.destination);s.start()}
 addEventListener("pointerdown",audio,{once:true});
-document.addEventListener("click",e=>{if(e.target.closest("a,button")&&!e.target.closest("[data-add],#son"))suena()});
+document.addEventListener("click",e=>{if(e.target.closest("a,button"))suena()},true);
 let tAv;
 function aviso(t){const e=$("#aviso");e.textContent=t;e.classList.add("ve");clearTimeout(tAv);tAv=setTimeout(()=>e.classList.remove("ve"),2200)}
 const fc=$("#fiesta"),fx=fc.getContext("2d");let chispas=[],andando=false;
@@ -54,7 +54,7 @@ function mensaje(){const ks=Object.keys(ped),l=[ks.length?"Hola, Ultra Streaming
 let mostrado=0;
 function cuentaHasta(el,a,b){if(RED){el.textContent=cop(b);return}const t0=performance.now();cancelAnimationFrame(el._r);const f=t=>{const k=Math.min(1,(t-t0)/600);el.textContent=cop(Math.round(a+(b-a)*(1-Math.pow(1-k,3))));if(k<1)el._r=requestAnimationFrame(f)};el._r=requestAnimationFrame(f)}
 function pinta(){guarda("us-pedido",JSON.stringify(ped));const n=unidades(),t=total();$("#bolsa-n").textContent=$("#flota-n").textContent=n;$("#bolsa").classList.toggle("lleno",n>0);$("#flota").classList.toggle("oculto",!n);cuentaHasta($("#flota-t"),mostrado,t);mostrado=t;$$("[data-add]").forEach(b=>{const ids=b.dataset.add.split(","),on=ids.every(i=>ped[i]);b.setAttribute("aria-pressed",on);$(".lbl",b).textContent=on?"Agregado":b.dataset.txt;$("use",b).setAttribute("href",on?"#i-ok":"#i-mas")});$("#burbuja").textContent=mensaje();$("#ped-suma").textContent=cop(t);$("#ped-enviar").href="https://wa.me/"+TEL+"?text="+encodeURIComponent(mensaje())}
-function alterna(btn){const ids=btn.dataset.add.split(","),on=ids.every(i=>ped[i]);if(on){ids.forEach(i=>delete ped[i]);suena("click");aviso("Quitado de tu pedido")}else{ids.forEach(i=>ped[i]=ped[i]||1);suena("whoosh",.6);vuela(byId[ids[0]],btn);aviso(ids.length>1?"Combo agregado a tu pedido":nombreDe(byId[ids[0]])+" agregado")}try{navigator.vibrate&&navigator.vibrate(14)}catch(e){}pinta()}
+function alterna(btn){const ids=btn.dataset.add.split(","),on=ids.every(i=>ped[i]);if(on){ids.forEach(i=>delete ped[i]);aviso("Quitado de tu pedido")}else{ids.forEach(i=>ped[i]=ped[i]||1);suena("whoosh",.6);vuela(byId[ids[0]],btn);aviso(ids.length>1?"Combo agregado a tu pedido":nombreDe(byId[ids[0]])+" agregado")}try{navigator.vibrate&&navigator.vibrate(14)}catch(e){}pinta()}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-add]");if(b)alterna(b)});
 const boton=(ids,txt="Agregar")=>`<button class="add" type="button" data-add="${ids}" data-txt="${txt}" aria-pressed="false"><svg aria-hidden="true"><use href="#i-mas"/></svg><span class="lbl">${txt}</span></button>`;
 const vistos=new Set();
@@ -90,7 +90,8 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return
 let tk=false;function scroll(){tk=false;const y=scrollY,max=document.documentElement.scrollHeight-innerHeight;$("#prog").style.transform=`scaleX(${y/Math.max(1,max)})`;let a="";["ofertas","combos","catalogo","como-pedir"].forEach(i=>{if($("#"+i).getBoundingClientRect().top<innerHeight*.4)a="#"+i});$$("#nav a").forEach(l=>l.classList.toggle("act",l.getAttribute("href")===a))}addEventListener("scroll",()=>{if(!tk){tk=true;requestAnimationFrame(scroll)}},{passive:true});scroll();
 function lista(){const ks=Object.keys(ped);$("#ped-vacia").hidden=ks.length>0;$("#ped-total").hidden=!ks.length;$("#ped-lista").innerHTML=ks.map(k=>{const p=byId[k];return`<li data-k="${k}">${logo(p)}<div><b>${p.n}</b><small>${p.pl}</small><button type="button" data-a="x">Quitar</button></div><div class="cant"><button type="button" data-a="-" aria-label="Menos">−</button><output>${ped[k]}</output><button type="button" data-a="+" aria-label="Más">+</button></div></li>`}).join("")}
 let foco=null;const abre=()=>{foco=document.activeElement;lista();pinta();$("#velo").hidden=false;document.body.style.overflow="hidden";$("#cerrar").focus()};const cierra=()=>{$("#velo").hidden=true;document.body.style.overflow="";foco&&foco.focus&&foco.focus({preventScroll:true})};$("#bolsa").onclick=$("#flota").onclick=abre;$("#cerrar").onclick=cierra;$("#velo").addEventListener("click",e=>{if(e.target.id==="velo")cierra()});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#velo").hidden)cierra()});$("#ped-lista").addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const k=b.closest("li").dataset.k,a=b.dataset.a;if(a==="x")delete ped[k];else ped[k]=Math.max(1,Math.min(20,ped[k]+(a==="+"?1:-1)));lista();pinta()});$("#ped-nombre").addEventListener("input",pinta);
-$("#son").setAttribute("aria-pressed",SON);$("#son").onclick=()=>{SON=!SON;$("#son").setAttribute("aria-pressed",SON);guarda("us-son",SON?"1":"0");suena()};
+$("#son").setAttribute("aria-pressed",SON);$("#son").onclick=()=>{SON=!SON;$("#son").setAttribute("aria-pressed",SON);guarda("us-son",SON?"1":"0")};
 $("#comp").onclick=()=>{const u=location.href;navigator.clipboard?navigator.clipboard.writeText(u).then(()=>aviso("Enlace copiado"),()=>aviso(u)):aviso(u)};
-$("#anio").textContent=new Date().getFullYear();pinta();setTimeout(()=>{document.body.classList.add("listo");setTimeout(()=>$("#intro").remove(),700)},RED?0:1100);
+const intro=$("#intro");intro.addEventListener("transitionend",e=>{if(e.target===intro&&e.propertyName==="transform")intro.remove()});$("#entrar").addEventListener("click",()=>document.body.classList.add("listo"));
+$("#anio").textContent=new Date().getFullYear();pinta();
 })();
