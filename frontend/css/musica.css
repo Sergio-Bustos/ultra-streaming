@@ -1,0 +1,24 @@
+/* ============================================================
+   MÚSICA DE FONDO — botón con ícono de nota musical
+   ============================================================ */
+
+/* Botón de la barra (entre el tema y la hamburguesa) */
+.music-toggle {
+    width: 40px; height: 40px; display: grid; place-items: center; padding: 0;
+    background: var(--vidrio, rgba(255,255,255,.08)); border: 1px solid var(--borde, rgba(255,255,255,.18)); border-radius: 50%;
+    color: var(--cian, #22e4ff); cursor: pointer;
+    transition: transform .5s cubic-bezier(.2,.9,.2,1), background .3s, box-shadow .3s, border-color .3s;
+}
+.music-toggle:hover { transform: scale(1.12); box-shadow: 0 0 22px var(--violeta, #8b5cff); }
+.music-toggle:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--violeta, #8b5cff); }
+.music-toggle.on { border-color: var(--cian, #22e4ff); box-shadow: 0 0 18px -4px var(--violeta, #8b5cff); }
+body.light-mode .music-toggle { color: var(--rosa, #ff2e97); }
+
+/* Ícono de nota musical: con raya = en silencio; sonando = brilla y late */
+#musicToggle .mi { display: block; transition: transform .3s cubic-bezier(.2,.9,.2,1); }
+#musicToggle .ms-slash { opacity: 0; stroke-dasharray: 24; stroke-dashoffset: 24; transition: stroke-dashoffset .35s ease, opacity .2s; }
+#musicToggle:not(.on) .ms-slash { opacity: 1; stroke-dashoffset: 0; }
+#musicToggle:not(.on) { opacity: .85; }
+#musicToggle.on .mi { animation: noteBeat 1.2s ease-in-out infinite; }
+@keyframes noteBeat { 0%, 100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.18) rotate(-7deg); } }
+
