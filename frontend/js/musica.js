@@ -184,8 +184,8 @@
         else { wanted = false; paint(false); if (audio) try { audio.pause(); } catch (er) {} }
     });
 
-    // Arranque con el primer toque, clic o scroll (si el navegador no lo permite aún, se reintenta en el siguiente)
-    var autoEvs = ['scroll', 'wheel', 'pointerup', 'touchend', 'click', 'keydown'], trying = false;
+    // Arranque con la primera interacción real: scroll, rueda, toque, pulsación o clic. Si el navegador lo bloquea, se reintenta en la siguiente interacción.
+    var autoEvs = ['scroll', 'wheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'mousedown', 'mouseup', 'click', 'keydown', 'keyup'], trying = false;
     function autoStart(ev) {
         var off = getPref() === 'off';
         if (!audio || wanted || off) { if (wanted || off) unhook(); return; }
