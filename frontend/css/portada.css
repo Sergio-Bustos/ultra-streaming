@@ -1,0 +1,67 @@
+/* ============================================================
+   PORTADA: persiana con tarjeta. Sube al tocar «Entrar».
+   ============================================================ */
+.intro{display:none;position:fixed;inset:0;z-index:200;flex-direction:column;transition:transform 1s cubic-bezier(.76,0,.24,1);
+    background:
+        radial-gradient(70% 45% at 50% 42%,rgba(139,92,255,.28),transparent),
+        repeating-linear-gradient(180deg,#2b2156 0,#1b1440 38%,#0d0924 88%,#03020c 92%,#3a2d6e 100%) 0 0/100% 30px}
+.js .intro{display:flex}
+.listo .intro{transform:translateY(-102%);pointer-events:none}
+html.js:has(body:not(.listo)){overflow:hidden}
+
+.po-centro{flex:1;min-height:0;overflow:auto;display:flex;padding:16px}
+.po-tarjeta{container-type:inline-size;position:relative;margin:auto;width:min(100%,400px);padding:22px 22px 24px;text-align:center;
+    border:2px solid transparent;border-radius:30px;
+    background:linear-gradient(#0d0a22,#0d0a22) padding-box,var(--grad) border-box;
+    box-shadow:0 30px 70px #000b,0 0 50px -10px var(--violeta);animation:po-llega .8s cubic-bezier(.2,.9,.2,1) both}
+.po-tornillo{position:absolute;top:14px;left:14px;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#77739a 70%)}
+.po-tornillo+.po-tornillo{left:auto;right:14px}
+
+/* Tele con logos flotando */
+.po-escena{position:relative;height:clamp(150px,29svh,240px);margin:6px 0 10px}
+.po-tele{position:absolute;left:21%;right:21%;top:16%;bottom:20%;display:grid;place-items:center;border:5px solid #2a2450;border-radius:18px;overflow:hidden;
+    background:radial-gradient(circle at 30% 20%,#5b2bd6,transparent 65%),radial-gradient(circle at 80% 90%,#0a8fb0,transparent 60%),#140b33;
+    box-shadow:0 0 34px -4px var(--violeta)}
+.po-tele::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.22) 50%,transparent 65%);transform:translateX(-110%);animation:po-brillo 3.2s ease-in-out infinite}
+.po-tele img{position:absolute;left:0;top:9%;width:100%;height:82%;object-fit:contain;filter:drop-shadow(0 0 16px #ff101b90);animation:po-late 1.6s ease-in-out infinite}
+.po-tele+.po-logo{--g:-12deg}
+.po-escena::after{content:"";position:absolute;left:37%;right:37%;bottom:13%;height:7px;border-radius:9px;background:#3a3268}
+.po-logo{position:absolute;width:clamp(42px,15cqi,56px);aspect-ratio:1;object-fit:cover;border-radius:14px;background:#000;border:1px solid var(--borde);box-shadow:0 8px 18px #000a;rotate:var(--g,8deg);animation:po-flota 3s ease-in-out infinite alternate}
+.po-l1{left:3%;top:0;--g:-12deg}
+.po-l2{right:3%;top:2%;--g:11deg;animation-delay:-.6s!important}
+.po-l3{left:0;top:40%;--g:7deg;animation-delay:-1.2s!important}
+.po-l4{right:0;top:43%;--g:-8deg;animation-delay:-1.8s!important}
+.po-l5{left:15%;bottom:0;--g:-6deg;animation-delay:-2.4s!important}
+.po-l6{right:15%;bottom:0;--g:9deg;animation-delay:-.9s!important}
+
+.po-titulo{margin:0;font:900 13cqi/.98 var(--display);font-stretch:112%;text-transform:uppercase;letter-spacing:-.01em}
+.po-titulo span{display:block;font-size:.93em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.po-texto{margin:12px auto 0;max-width:28ch;color:var(--gris);line-height:1.4}
+.po-precio{display:inline-block;margin:12px 0 0;padding:3px 14px;border-radius:99px;border:1px dashed var(--borde);font-size:.92rem}
+.po-precio b{color:var(--lima)}
+.po-entrar{display:block;position:relative;overflow:hidden;width:calc(100% - 10px);min-height:56px;margin:18px auto 0;border-radius:99px;
+    background:var(--grad);color:#fff;font:800 1.08rem var(--display);font-stretch:110%;text-shadow:0 1px 6px #0008;
+    outline:2px solid #fff;outline-offset:4px;box-shadow:0 12px 30px -6px var(--rosa);transition:transform .15s}
+.po-entrar:active{transform:scale(.96)}
+.po-entrar:focus-visible{outline:3px solid var(--cian);outline-offset:4px}
+
+/* Borde inferior de la persiana */
+.po-base{flex:none;height:calc(clamp(40px,8svh,72px) + env(safe-area-inset-bottom));border-top:10px solid transparent;display:flex;justify-content:center;padding-top:14px;
+    background:linear-gradient(#2b2552,#0b0820) padding-box,var(--grad) border-box;box-shadow:0 -6px 20px #0009}
+.po-base i{width:90px;height:10px;border-radius:9px;background:#07041a;box-shadow:0 1px 0 #ffffff30}
+
+@keyframes po-llega{from{opacity:0;transform:translateY(40px) scale(.94)}}
+@keyframes po-flota{to{translate:0 -8px}}
+@keyframes po-late{50%{scale:1.08}}
+@keyframes po-brillo{55%,100%{transform:translateX(110%)}}
+
+/* Teléfono acostado: tele a la izquierda, texto a la derecha */
+@media(orientation:landscape) and (max-height:560px){
+    .po-tarjeta{width:min(100%,720px);display:grid;grid-template-columns:1fr 1fr;column-gap:20px;align-content:center;padding:18px 22px}
+    .po-escena{grid-column:1;grid-row:1/span 4;height:100%;min-height:180px;margin:0}
+    .po-titulo{font-size:6.4cqi}
+    .po-tarjeta>p,.po-entrar{grid-column:2;justify-self:center}
+    .po-logo{width:46px}
+    .po-texto{margin-top:6px}.po-precio{margin-top:6px}.po-entrar{min-height:46px;margin-top:12px;width:calc(100% - 10px)}
+    .po-base{height:30px;padding-top:6px}.po-base i{height:6px}
+}
