@@ -10,7 +10,9 @@
 <link rel="apple-touch-icon" href="resources/images/icono.svg">
 <link rel="preload" href="resources/fonts/font_archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="frontend/css/styles.css">
+<link rel="stylesheet" href="frontend/css/portada.css">
 <script>document.documentElement.classList.add('js')</script>
+  <link rel="stylesheet" href="frontend/css/musica.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -23,9 +25,26 @@
 <symbol id="i-mudo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></g></symbol>
 </svg>
 
-<div class="intro" id="intro" aria-hidden="true">
-  <div class="intro-cubo"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <p>Ultra Streaming</p>
+<div class="intro" id="intro">
+  <div class="po-centro">
+    <div class="po-tarjeta">
+      <i class="po-tornillo"></i><i class="po-tornillo"></i>
+      <div class="po-escena" aria-hidden="true">
+        <div class="po-tele"><img src="resources/images/icono.svg" alt=""></div>
+        <img class="po-logo po-l1" src="resources/images/netflix.jpg" alt="">
+        <img class="po-logo po-l2" src="resources/images/disney.jpeg" alt="">
+        <img class="po-logo po-l3" src="resources/images/spotify.png" alt="">
+        <img class="po-logo po-l4" src="resources/images/primevideo.png" alt="">
+        <img class="po-logo po-l5" src="resources/images/crunchyroll.png" alt="">
+        <img class="po-logo po-l6" src="resources/images/hbomax.jpeg" alt="">
+      </div>
+      <p class="po-titulo">Ultra <span>Streaming</span></p>
+      <p class="po-texto">Series, pelis, música y juegos en un solo lugar</p>
+      <p class="po-precio">Desde <b>$6.500</b> al mes</p>
+      <button class="po-entrar" id="entrar" type="button">Entrar a la función</button>
+    </div>
+  </div>
+  <div class="po-base" aria-hidden="true"><i></i></div>
 </div>
 
 <canvas id="fondo" aria-hidden="true"></canvas>
@@ -50,11 +69,11 @@
       <a class="btn btn-c" href="https://wa.me/573136194040?text=Hola%20Ultra%20Streaming%2C%20quiero%20hacer%20un%20pedido." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
     </div>
   </div>
-  <div class="escena" id="escena" aria-hidden="true">
+  <div class="escena" id="escena" aria-label="Plataformas destacadas. Selecciona una para ver sus planes.">
     <div class="aro aro1"></div><div class="aro aro2"></div>
     <div class="mundo" id="mundo"><div class="anillo" id="anillo"></div></div>
     <div class="nucleo"><span></span></div>
-    <p class="pista">Arrastra para girar</p>
+    <p class="pista">Arrastra para girar · toca una plataforma para ver sus planes</p>
   </div>
 </section>
 
@@ -132,5 +151,6 @@
 <canvas id="fiesta" aria-hidden="true"></canvas>
 <script src="frontend/js/escena3d.js" defer></script>
 <script src="frontend/js/script.js" defer></script>
+  <script src="frontend/js/musica.js"></script>
 </body>
 </html>
